@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crescita salariale 2019–2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1b; --muted:#6b6b66;
+    --line:#e6e4dd; --blue:#1f5f8b; --blue-light:#9bb7cc; --orange:#d98c3f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:44px 20px 60px}
+  header h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:-.01em}
+  header p{color:var(--muted);margin:0;font-size:1.02rem}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:30px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .kpi .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .kpi .value{font-size:1.8rem;font-weight:700;margin-top:4px;color:var(--blue)}
+  .kpi .sub{font-size:.85rem;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px}
+  .card h2{font-size:1.2rem;margin:0 0 4px}
+  .card .desc{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+  .chart{position:relative;height:350px}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:620px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.ch td:first-child{border-left:3px solid var(--blue);padding-left:10px}
+  tr.it td:first-child{border-left:3px solid var(--blue-light);padding-left:10px}
+  .notes{font-size:.9rem;color:var(--muted);margin:0;padding-left:18px}
+  .notes li{margin-bottom:7px}
+  footer{font-size:.8rem;color:var(--muted);text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Crescita salariale 2019–2026</h1>
+    <p>Dalle collaborazioni occasionali a Roma all'impiego attuale in Svizzera. Tutti gli importi sono in CHF; quelli in euro sono convertiti.</p>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="label">RAL attuale</div><div class="value">93'000 CHF</div><div class="sub">7'750 CHF × 12 mensilità</div></div>
+    <div class="kpi"><div class="label">Crescita RAL</div><div class="value">× 5.2</div><div class="sub">dal primo impiego nel 2020</div></div>
+    <div class="kpi"><div class="label">Netto mensile attuale</div><div class="value">5'927 CHF</div><div class="sub">era circa 1'150 CHF nel 2020</div></div>
+    <div class="kpi"><div class="label">Crescita in DonTouch</div><div class="value">+104%</div><div class="sub">4 aumenti, da 3'800 a 7'750 CHF</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Retribuzione annua lorda (RAL)</h2>
+    <p class="desc">Stipendio base annuo per ogni tappa. Le barre chiare sono gli impieghi in Italia.</p>
+    <div class="chart"><canvas id="ralChart"></canvas></div>
+  </section>
+
+  <section class="card">
+    <h2>Stipendio mensile medio per anno</h2>
+    <p class="desc">Media dei mesi documentati di ciascun anno. Il 2021 manca perché non ci sono documenti.</p>
+    <div class="chart"><canvas id="yearChart"></canvas></div>
+  </section>
+
+  <section class="card">
+    <h2>Dettaglio mese per mese</h2>
+    <p class="desc">Solo i mesi documentati: tra un'etichetta e l'altra possono esserci periodi mancanti.</p>
+    <div class="chart"><canvas id="monthChart"></canvas></div>
+  </section>
+
+  <section class="card">
+    <h2>Le tappe</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Periodo</th><th>Datore di lavoro</th><th>Tipo</th><th class="num">Lordo mensile</th><th class="num">RAL</th></tr></thead>
+      <tbody>
+        <tr class="it"><td>2019 – giu 2020</td><td>Octavian Lab</td><td>Collaborazioni occasionali</td><td class="num">375–1'500 € a pagamento</td><td class="num">—</td></tr>
+        <tr class="it"><td>lug – set 2020</td><td>Octavian Lab</td><td>Apprendista programmatore</td><td class="num">1'281.85 €</td><td class="num">≈ 17'830 CHF</td></tr>
+        <tr class="it"><td>ott 2020 – feb 2022</td><td>Laser Romae</td><td>Apprendista, CCNL metalmeccanici</td><td class="num">1'664.29 €</td><td class="num">≈ 22'500 CHF</td></tr>
+        <tr class="ch"><td>apr 2022</td><td>DonTouch</td><td>Impiego in Svizzera</td><td class="num">3'800 CHF</td><td class="num">45'600 CHF</td></tr>
+        <tr class="ch"><td>lug 2022</td><td>DonTouch</td><td>Aumento +9.6%</td><td class="num">4'165 CHF</td><td class="num">49'980 CHF</td></tr>
+        <tr class="ch"><td>gen 2023</td><td>DonTouch</td><td>Aumento +30.1%</td><td class="num">5'416.70 CHF</td><td class="num">65'000 CHF</td></tr>
+        <tr class="ch"><td>entro mar 2024</td><td>DonTouch</td><td>Aumento +3.7%</td><td class="num">5'617 CHF</td><td class="num">67'404 CHF</td></tr>
+        <tr class="ch"><td>entro gen 2025</td><td>DonTouch</td><td>Aumento +38.0%</td><td class="num">7'750 CHF</td><td class="num">93'000 CHF</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Note metodologiche</h2>
+    <ul class="notes">
+      <li>Cambio EUR→CHF indicativo: 1.09 (2019), 1.07 (2020), 1.04 (2022).</li>
+      <li>RAL: 12 mensilità per DonTouch (nessuna tredicesima nelle buste paga) e 13 per gli impieghi italiani. Per Octavian Lab il CCNL non è indicato: con 14 mensilità la RAL sarebbe circa 19'200 CHF.</li>
+      <li>Il lordo è lo stipendio base, senza bonus (109.60 CHF a giugno 2022, 900 CHF ad aprile 2024). Il netto è quanto effettivamente percepito, quindi li include.</li>
+      <li>Il netto di febbraio 2022 è l'ultima busta paga Laser Romae e contiene voci di fine rapporto e conguagli fiscali.</li>
+      <li>Marzo 2022 (mese parziale di inizio rapporto) è escluso. Le collaborazioni occasionali sono pagamenti una tantum, non stipendi.</li>
+      <li>Periodi senza documenti: ott 2020 – gen 2022, apr 2023 – feb 2024, giu – dic 2024 e alcuni mesi singoli.</li>
+    </ul>
+  </section>
+
+  <footer>Elaborazione basata sulle buste paga e sulle ricevute disponibili.</footer>
+</div>
+
+<script>
+  const BLUE = '#1f5f8b', BLUE_LIGHT = '#9bb7cc', ORANGE = '#d98c3f';
+  const fmt = v => Math.round(v).toLocaleString('de-CH');
+  Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  Chart.defaults.color = '#6b6b66';
+
+  const baseOpts = (unit) => ({
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+      tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.parsed.y)} ${unit}` } }
+    },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#eeece6' }, ticks: { callback: v => fmt(v) } },
+      x: { grid: { display: false } }
+    }
+  });
+
+  // RAL
+  const ralOpts = baseOpts('CHF');
+  ralOpts.plugins.legend.display = false;
+  new Chart(document.getElementById('ralChart'), {
+    type: 'bar',
+    data: {
+      labels: [['Octavian Lab','lug 2020'],['Laser Romae','feb 2022'],['DonTouch','apr 2022'],['DonTouch','lug 2022'],['DonTouch','gen 2023'],['DonTouch','mar 2024'],['DonTouch','gen 2025']],
+      datasets: [{
+        label: 'RAL',
+        data: [17830, 22500, 45600, 49980, 65000, 67404, 93000],
+        backgroundColor: [BLUE_LIGHT, BLUE_LIGHT, BLUE, BLUE, BLUE, BLUE, BLUE],
+        borderRadius: 6
+      }]
+    },
+    options: ralOpts
+  });
+
+  // Media mensile per anno
+  new Chart(document.getElementById('yearChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2020','2022','2023','2024','2025','2026'],
+      datasets: [
+        { label: 'Lordo mensile medio', data: [1372, 3812, 5417, 5617, 7750, 7750], backgroundColor: BLUE, borderRadius: 6 },
+        { label: 'Netto mensile medio', data: [1152, 3157, 4285, 4707, 5927, 5927], backgroundColor: ORANGE, borderRadius: 6 }
+      ]
+    },
+    options: baseOpts('CHF')
+  });
+
+  // Dettaglio mensile
+  new Chart(document.getElementById('monthChart'), {
+    type: 'line',
+    data: {
+      labels: ['Ago 19','Mar 20','Apr 20','Mag 20','Giu 20','Lug 20','Ago 20','Set 20','Feb 22','Apr 22','Mag 22','Giu 22','Lug 22','Ago 22','Set 22','Ott 22','Nov 22','Dic 22','Gen 23','Feb 23','Mar 23','Mar 24','Apr 24','Mag 24','Gen 25','Feb 25','Mar 25','Apr 25','Mag 25','Giu 25','Set 25','Nov 25','Dic 25','Gen 26','Feb 26','Mar 26','Apr 26','Giu 26','Lug 26','Ago 26','Set 26','Ott 26','Nov 26'],
+      datasets: [
+        { label: 'Lordo (compenso o stipendio base)', borderColor: BLUE, backgroundColor: BLUE, pointRadius: 2, borderWidth: 2,
+          data: [409,1070,1070,1070,1605,1372,1372,1372,1731,3800,3800,3800,4165,4165,4165,4165,4165,4165,5416.7,5416.7,5416.7,5617,5617,5617,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750,7750] },
+        { label: 'Netto percepito', borderColor: ORANGE, backgroundColor: ORANGE, pointRadius: 2, borderWidth: 2,
+          data: [327,856,856,856,1284,1137,1186,1132,1638,3175.8,3175.8,3216,3304,3401,3414.15,3427.65,3406.3,3415.2,4295.35,4295.3,4265.8,4475.1,5191.8,4455,5927.4,5927.4,5927.4,5927.4,5927.4,5927.4,5927.4,5927.4,5927.4,5927.2,5927.2,5927.2,5927.2,5927.2,5927.2,5927.2,5927.2,5927.2,5927.2] }
+      ]
+    },
+    options: baseOpts('CHF')
+  });
+</script>
+</body>
+</html>
